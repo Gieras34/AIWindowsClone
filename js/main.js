@@ -1,0 +1,2 @@
+initDesktop();
+initTaskbar();
