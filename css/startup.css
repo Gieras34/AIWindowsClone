@@ -1,16 +1,118 @@
-body.booting #desktop,body.booting #taskbar{visibility:hidden}
-#startup{position:fixed;inset:0;z-index:10000;background:#000;overflow:hidden}
-#startup[hidden]{display:none}
-.startup-logo{position:absolute;left:50%;top:35%;width:112px;height:112px;transform:translate(-50%,-50%)}
-.loading-dots{position:absolute;left:50%;top:70%;width:48px;height:48px;transform:translate(-50%,-50%);visibility:hidden;overflow:visible}
-#startup.loading .loading-dots{visibility:visible}
-.loading-dots i{position:absolute;inset:0;display:block;overflow:visible;opacity:0;transform-origin:50% 50%}
-#startup.loading .loading-dots i{animation:orbit 2.8s linear infinite;animation-delay:calc(var(--n) * 170ms)}
-.loading-dots i::after{content:"";position:absolute;top:2px;left:21px;width:6px;height:6px;border-radius:50%;background:#fff}
-.loading-dots i:nth-child(1){--n:0}
-.loading-dots i:nth-child(2){--n:1}
-.loading-dots i:nth-child(3){--n:2}
-.loading-dots i:nth-child(4){--n:3}
-.loading-dots i:nth-child(5){--n:4}
-@keyframes orbit{from{transform:rotate(-110deg);opacity:1}to{transform:rotate(250deg);opacity:1}}
-@media(prefers-reduced-motion:reduce){#startup.loading .loading-dots i{animation:none;opacity:1;transform:rotate(calc(var(--n) * 28deg))}}
+body.booting #desktop,
+body.booting #taskbar {
+  visibility: hidden;
+}
+
+#startup {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: #000;
+  overflow: hidden;
+}
+
+#startup[hidden] {
+  display: none;
+}
+
+.startup-logo {
+  position: absolute;
+  left: 50%;
+  top: 35%;
+  width: 112px;
+  height: 112px;
+  transform: translate(-50%, -50%);
+}
+
+.loading-dots {
+  position: absolute;
+  left: 50%;
+  top: 70%;
+  width: 48px;
+  height: 48px;
+  transform: translate(-50%, -50%);
+  visibility: hidden;
+  overflow: visible;
+}
+
+#startup.loading .loading-dots {
+  visibility: visible;
+}
+
+.loading-dots i {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: visible;
+  opacity: 0;
+  transform-origin: 50% 50%;
+}
+
+#startup.loading .loading-dots i {
+  animation: orbitWin10 3.1s cubic-bezier(.62, 0, .38, 1) infinite;
+  animation-delay: calc(var(--n) * 180ms);
+}
+
+.loading-dots i::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 21px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.loading-dots i:nth-child(1) { --n: 0; }
+.loading-dots i:nth-child(2) { --n: 1; }
+.loading-dots i:nth-child(3) { --n: 2; }
+.loading-dots i:nth-child(4) { --n: 3; }
+.loading-dots i:nth-child(5) { --n: 4; }
+
+@keyframes orbitWin10 {
+  0% {
+    transform: rotate(-115deg);
+    opacity: 0;
+  }
+  8% {
+    transform: rotate(-115deg);
+    opacity: 1;
+  }
+  18% {
+    transform: rotate(-100deg);
+    opacity: 1;
+  }
+  32% {
+    transform: rotate(-40deg);
+    opacity: 1;
+  }
+  46% {
+    transform: rotate(50deg);
+    opacity: 1;
+  }
+  60% {
+    transform: rotate(140deg);
+    opacity: 1;
+  }
+  74% {
+    transform: rotate(215deg);
+    opacity: 1;
+  }
+  86% {
+    transform: rotate(260deg);
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(305deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #startup.loading .loading-dots i {
+    animation: none;
+    opacity: 1;
+    transform: rotate(calc(var(--n) * 28deg));
+  }
+}
