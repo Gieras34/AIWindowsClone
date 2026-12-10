@@ -1,0 +1,16 @@
+body.booting #desktop,body.booting #taskbar{visibility:hidden}
+#startup{position:fixed;inset:0;z-index:10000;background:#000;overflow:hidden}
+#startup[hidden]{display:none}
+.startup-logo{position:absolute;left:50%;top:40%;width:112px;height:112px;transform:translate(-50%,-50%)}
+.loading-dots{position:absolute;left:50%;top:70%;width:48px;height:48px;transform:translate(-50%,-50%);visibility:hidden}
+#startup.loading .loading-dots{visibility:visible}
+.loading-dots i{position:absolute;inset:0;opacity:0;animation:orbit 1.65s cubic-bezier(.45,.12,.55,.88) infinite;animation-play-state:paused;animation-delay:calc(var(--n) * 110ms)}
+#startup.loading .loading-dots i{animation-play-state:running}
+.loading-dots i::after{content:"";position:absolute;top:2px;left:21px;width:6px;height:6px;border-radius:50%;background:#fff}
+.loading-dots i:nth-child(1){--n:0}
+.loading-dots i:nth-child(2){--n:1}
+.loading-dots i:nth-child(3){--n:2}
+.loading-dots i:nth-child(4){--n:3}
+.loading-dots i:nth-child(5){--n:4}
+@keyframes orbit{0%{transform:rotate(-110deg);opacity:0}5%{opacity:1}85%{opacity:1}95%,100%{transform:rotate(470deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.loading-dots i{animation:none;opacity:1;transform:rotate(calc(var(--n) * 28deg))}}

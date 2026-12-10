@@ -1,2 +1,3 @@
 initDesktop();
 initTaskbar();
+initStartup();
