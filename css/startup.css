@@ -49,8 +49,8 @@ body.booting #taskbar {
 }
 
 #startup.loading .loading-dots i {
-  animation: orbitWin10 3.1s cubic-bezier(.62, 0, .38, 1) infinite;
-  animation-delay: calc(var(--n) * 180ms);
+  animation: orbitWin10 2.8s linear infinite;
+  animation-delay: calc(var(--n) * 160ms);
 }
 
 .loading-dots i::after {
@@ -71,42 +71,13 @@ body.booting #taskbar {
 .loading-dots i:nth-child(5) { --n: 4; }
 
 @keyframes orbitWin10 {
-  0% {
-    transform: rotate(-115deg);
-    opacity: 0;
-  }
-  8% {
-    transform: rotate(-115deg);
-    opacity: 1;
-  }
-  18% {
-    transform: rotate(-100deg);
-    opacity: 1;
-  }
-  32% {
-    transform: rotate(-40deg);
-    opacity: 1;
-  }
-  46% {
-    transform: rotate(50deg);
-    opacity: 1;
-  }
-  60% {
-    transform: rotate(140deg);
-    opacity: 1;
-  }
-  74% {
-    transform: rotate(215deg);
-    opacity: 1;
-  }
-  86% {
-    transform: rotate(260deg);
-    opacity: 1;
-  }
-  100% {
-    transform: rotate(305deg);
-    opacity: 0;
-  }
+  0% { transform: rotate(-120deg); opacity: 0; animation-timing-function: cubic-bezier(.45,0,.8,1); }
+  5% { transform: rotate(-108deg); opacity: 1; animation-timing-function: cubic-bezier(.3,0,.7,1); }
+  30% { transform: rotate(25deg); opacity: 1; animation-timing-function: cubic-bezier(.2,0,.8,1); }
+  50% { transform: rotate(100deg); opacity: 1; animation-timing-function: cubic-bezier(.4,0,.6,1); }
+  75% { transform: rotate(310deg); opacity: 1; animation-timing-function: cubic-bezier(.2,0,.8,1); }
+  92% { transform: rotate(450deg); opacity: 1; }
+  100% { transform: rotate(480deg); opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
