@@ -1,1 +1,9 @@
 #desktop{position:relative;flex:1;min-height:0;background:linear-gradient(135deg,#15558e,#082943);overflow:hidden}#desktop-icons{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:12px 8px}.desktop-icon{width:88px;min-height:86px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:1px solid transparent;padding:4px;font-size:12px;text-shadow:0 1px 3px #000}.desktop-icon img{width:44px;height:44px}.desktop-icon:hover{background:#ffffff18;border-color:#ffffff30}.desktop-icon.selected{background:#ffffff30;border-color:#ffffff70}#watermark{position:absolute;right:16px;bottom:16px;font-size:14px;color:#ffffffa8;text-align:right;pointer-events:none}
+
+#desktop-icons[data-size="large"] .desktop-icon{width:108px;min-height:110px}
+#desktop-icons[data-size="large"] img{width:64px;height:64px}
+#desktop-icons[data-size="small"] .desktop-icon{width:76px;min-height:64px}
+#desktop-icons[data-size="small"] img{width:28px;height:28px}
+#desktop-icons[hidden]{display:none}
+#desktop{touch-action:none}
+.selection-box{position:absolute;background:rgba(70,155,255,.22);border:1px solid #78baff;pointer-events:none;z-index:2}
